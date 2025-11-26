@@ -9,5 +9,15 @@ services:
       - 35729:35729
     volumes:
       - .:/srv/jekyll
+      - ./vendor/bundle:/usr/local/bundle 
     environment:
       - JEKYLL_ENV=development
+    command: >
+      bash -c "
+      bundle install && 
+      bundle exec jekyll serve 
+      --host 0.0.0.0 
+      --port 8080
+      --livereload
+      --force_polling
+      "
