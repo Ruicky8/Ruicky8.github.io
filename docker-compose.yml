@@ -9,7 +9,7 @@ services:
       - 35729:35729
     volumes:
       - .:/srv/jekyll
-      - ./vendor/bundle:/usr/local/bundle 
+      - ./vendor/bundle:/usr/local/bundle
     environment:
       - JEKYLL_ENV=development
     command: >

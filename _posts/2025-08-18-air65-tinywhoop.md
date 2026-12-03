@@ -48,12 +48,9 @@ I fly a BetaFPV Air65 when I want FPV without treating every mistake like a 100�
     Early Air65 footage from when I was still figuring out throttle and corners.
 </div>
 
-
-
 <div class="air65-portrait-video">
     {% include video.liquid path="/assets/blog/air65/2025-09-09.mp4" poster="/assets/blog/air65/2025-09-09-poster.jpg" class="img-fluid rounded z-depth-1 w-100" controls=true preload="metadata" %}
 </div>
 <div class="caption">
     September 2025 â€” A simple edit over two stacked gates.
 </div>
-

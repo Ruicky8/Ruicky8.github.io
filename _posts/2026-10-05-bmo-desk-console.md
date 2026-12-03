@@ -15,7 +15,7 @@ _styles: |
   }
 ---
 
-I found a [DIY BMO from Adventure Time](https://www.youtube.com/watch?v=l5ggH-YhuAw) that runs an LLM on a Raspberry Pi, with a hardware accelerator, a microphone, and a speaker. The concept was great, but I did not want that AI desktop companion. I wanted a small, cute BMO on my office desk: satisfying buttons, a few simple games, and the feel of a good old Game Boy. 
+I found a [DIY BMO from Adventure Time](https://www.youtube.com/watch?v=l5ggH-YhuAw) that runs an LLM on a Raspberry Pi, with a hardware accelerator, a microphone, and a speaker. The concept was great, but I did not want that AI desktop companion. I wanted a small, cute BMO on my office desk: satisfying buttons, a few simple games, and the feel of a good old Game Boy.
 
 The chosen size followed a cheap 3.5 inch TFT. Everything else folded around that panel. Inside is an STM32F411 Black Pill, seven buttons, and a USB-C on the backplate that feeds the board directly. No battery, no mic, no speaker. It sits on the desk as decoration most of the time. When it is on, it shows a face, a menu, Flappy Bird, Snake, Breakout, Space Invaders, and a small uptime dashboard.
 
@@ -25,7 +25,7 @@ I barely knew CAD and still rushed the shell in a couple of weeks, mostly becaus
 
 ## Fusion, one file at a time (of one file)
 
-I modeled the shell in Fusion 360 as a single multi-body project. I had seen that approach online and wanted to avoid a folder of part files plus an assembly. On this build it was a bad call. The file froze the machine when I added geometry. Parametric rebuilds broke often enough that going back was not a clean undo. 
+I modeled the shell in Fusion 360 as a single multi-body project. I had seen that approach online and wanted to avoid a folder of part files plus an assembly. On this build it was a bad call. The file froze the machine when I added geometry. Parametric rebuilds broke often enough that going back was not a clean undo.
 
 From then on, one file per part, then an assembly, is what I do. This BMO never got that rewrite. The slow multi-body file is what remains up till today.
 
@@ -56,7 +56,7 @@ A custom PCB would clean up the mess, but mistakes are easier to fix on perfboar
 
 ## Firmware: touch only the pixels that move
 
-The firmware is baremetal C on the STM32F4, no RTOS. The main loop is a mode switch: home, menu, dashboard, four games. To move to the games menu, you have to click the big circle button, and the triangle returns home from anywhere. Small circle backs out of a game. 
+The firmware is baremetal C on the STM32F4, no RTOS. The main loop is a mode switch: home, menu, dashboard, four games. To move to the games menu, you have to click the big circle button, and the triangle returns home from anywhere. Small circle backs out of a game.
 
 The redraw rule is the same everywhere: do not send pixels that did not change. On the home face, "Press" is drawn once. The red circle pulses between smaller and bigger radius. The image patch under it is restored only when the new radius is smaller than the last one. When the circle grows, the new fill covers the old one.
 

@@ -11,11 +11,11 @@
 
     <tr>
       <td class="p-1 pr-2 font-weight-bold">
-        {% if content[0] == "workEmail" %}
+        {% if content[0] == 'workEmail' %}
           <b>Work Email</b>
-        {% elsif content[0] == "personalEmail" %}
+        {% elsif content[0] == 'personalEmail' %}
           <b>Personal Email</b>
-        {% elsif content[0] == "socials" %}
+        {% elsif content[0] == 'socials' %}
           <b>Socials</b>
         {% else %}
           <b>{{ content[0] | capitalize }}</b>
@@ -23,22 +23,22 @@
       </td>
 
       <td class="p-1 pl-2 font-weight-light text">
-        {% if content[0] == "workEmail" or content[0] == "personalEmail" %}
+        {% if content[0] == 'workEmail' or content[0] == 'personalEmail' %}
           <a href="mailto:{{ content[1] }}">{{ content[1] }}</a>
-        {% elsif content[0] == "socials" %}
+        {% elsif content[0] == 'socials' %}
           {% for profile in content[1] %}
             {% assign network = profile.network | downcase %}
-            {% if network == "linkedin" %}
+            {% if network == 'linkedin' %}
               <i class="fab fa-linkedin"></i>
-            {% elsif network == "github" %}
+            {% elsif network == 'github' %}
               <i class="fab fa-github"></i>
-            {% elsif network == "google scholar" %}
+            {% elsif network == 'google scholar' %}
               <i class="fa-solid fa-graduation-cap"></i>
             {% endif %}
             <a href="{{ profile.url }}" target="_blank" rel="noopener noreferrer">
               {{ profile.username }}
             </a>
-            {% if forloop.last == false %}<br> {% endif %}
+            {% if forloop.last == false %}<br>{% endif %}
           {% endfor %}
         {% else %}
           {{ content[1] }}

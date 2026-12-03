@@ -110,7 +110,7 @@ We just saw that the end-effector's pose can be obtained by multiplying the tran
 We will be representing each transformation with a homogeneous transformation matrix, a $4\times4$ matrix that combines two components: **rotation** and **translation**. Rotation describes the orientation of the frame, while translation describes the position of its origin.
 
 $$
-T = 
+T =
 \begin{bmatrix}
 r_{11} & r_{12} & r_{13} & p_x \\
 r_{21} & r_{22} & r_{23} & p_y \\
@@ -125,12 +125,12 @@ The resulting matrix is composed of three main parts. The upper-left ($\mathbf{R
 
 We now know how to represent the transformation between two coordinate frames using a homogeneous transformation matrix. The next question is how to determine the rotation and translation that go into each matrix, given the geometry of the robot.
 
-One approach would be to derive every transformation individually, but this quickly becomes impractical as the number of joints increases. The *Denavit-Hartenberg (DH) convention* provides a systematic way to describe the geometry of a serial robot using just four parameters for each joint-to-joint transformation. These four DH parameters describe the geometric relationship between consecutive coordinate frames. 
+One approach would be to derive every transformation individually, but this quickly becomes impractical as the number of joints increases. The _Denavit-Hartenberg (DH) convention_ provides a systematic way to describe the geometry of a serial robot using just four parameters for each joint-to-joint transformation. These four DH parameters describe the geometric relationship between consecutive coordinate frames.
 
-- *Joint angle ($\theta_i$)*: the rotation about the joint's $z$-axis
-- *Link offset ($d_i$)*: the translation along the joint's $z$-axis
-- *Link length ($a_i$)*: the distance between consecutive joint axes, measured along their common normal.
-- *Link twist ($\alpha_i$)*: the angle between consecutive joint axes, measured about their common normal.
+- _Joint angle ($\theta_i$)_: the rotation about the joint's $z$-axis
+- _Link offset ($d_i$)_: the translation along the joint's $z$-axis
+- _Link length ($a_i$)_: the distance between consecutive joint axes, measured along their common normal.
+- _Link twist ($\alpha_i$)_: the angle between consecutive joint axes, measured about their common normal.
 
 But why are four parameters enough to describe the transformation between two coordinate frames? After all, a general rigid transformation has six degrees of freedom: three for rotation and three for translation. The trick is that DH doesn't allows to choose the coordinate frames arbitrarily. Instead, it imposes two geometric constraints: the $x$-axis of the next frame must be perpendicular to the previous $z$-axis and intersect it. These constraints restrict the possible transformations, allowing them to be described by just four parameters. Robot Modeling and Control, by Spong, Hutchinson and Vidyasagar, provides a formal proof in this section on existence and uniqueness. I'll spare you the full derivation here, just because the authors do a much better job proving it than I could in a few paragraphs.
 
@@ -138,10 +138,11 @@ But why are four parameters enough to describe the transformation between two co
 
 Having established what the four DH parameters represent and why they are sufficient to describe the relationship between consecutive coordinate frames under the appropriate geometric constraints, we can now proceed to construct the homogeneous transformation matrix (${}^{i-1}T_i=A_i$).
 
-There are two commonly used variants of the DH convention: *standard DH* and *modified DH*. 
-Neither convention is universally preferred; the choice depends on the reference, robot model, or software library we are working with. The important thing is to identify which convention the reference or implementation uses before applying its parameters. But, even if both use the same four types of parameters, they differ in how coordinate frames are assigned and, consequently, in the order in which rotations and translations are applied. This means that their parameter tables and transformation matrices are not directly interchangeable. 
+There are two commonly used variants of the DH convention: _standard DH_ and _modified DH_.
+Neither convention is universally preferred; the choice depends on the reference, robot model, or software library we are working with. The important thing is to identify which convention the reference or implementation uses before applying its parameters. But, even if both use the same four types of parameters, they differ in how coordinate frames are assigned and, consequently, in the order in which rotations and translations are applied. This means that their parameter tables and transformation matrices are not directly interchangeable.
 
 #### Standard DH
+
 In the standard DH convention, the transformation from frame $i-1$ to frame $i$ is defined as:
 
 $$ A_i = {}^{i-1}T_i = R_z(\theta_i) \, T_z(d_i) \, T_x(a_i) \, R_x(\alpha_i).$$
@@ -155,7 +156,7 @@ A_i = \begin{bmatrix}
 c_{\theta_i} & -s_{\theta_i} & 0 & 0 \\
 s_{\theta_i} & c_{\theta_i} & 0 & 0 \\
 0 & 0 & 1 & 0 \\
-0 & 0 & 0 & 1 
+0 & 0 & 0 & 1
 \end{bmatrix} \begin{bmatrix}
 1 & 0 & 0 & 0 \\
 0 & 1 & 0 & 0 \\
@@ -165,7 +166,7 @@ s_{\theta_i} & c_{\theta_i} & 0 & 0 \\
 1 & 0 & 0 & a_i \\
 0 & 1 & 0 & 0 \\
 0 & 0 & 1 & 0 \\
-0 & 0 & 0 & 1 
+0 & 0 & 0 & 1
 \end{bmatrix} \begin{bmatrix}
 1 & 0 & 0 & 0 \\
 0 & c_{\alpha_i} & -s_{\alpha_i} & 0 \\
@@ -181,6 +182,7 @@ s_{\theta_i} & c_{\theta_i}c_{\alpha_i} & -c_{\theta_i}s_{\alpha_i} & a_i s_{\th
 $$
 
 #### Modified DH
+
 Using the modified DH convention, the transformation can be written as
 
 $$A_i = {}^{i-1}T_i = T_x(a_{i-1}) \, R_x(\alpha_{i-1}) \, R_z(\theta_i) \, T_z(d_i).$$
@@ -227,6 +229,7 @@ Now that we've derived the transformation matrices, let's apply them to a real 6
 Our goal is to use the robot's geometry to construct the six DH transformation matrices ($A_1,\ldots,A_6$), and multiply them to calculate the end-effector's pose relative to the base.
 
 ### The UR5e DH Parameters
+
 The first step is to obtain the geometric parameters of the robot. Fortunately, Universal Robots publishes the DH parameters for its robot models, including the UR5e. We'll use these values with the standard DH convention derived in the previous section.
 
 <div class="table-responsive my-3">
@@ -291,6 +294,7 @@ The first step is to obtain the geometric parameters of the robot. Fortunately, 
 </div>
 
 ### Constructing the Transformation Matrices
+
 Recall that, using standard DH, the transformation between consecutive frames is
 
 $$A_i = {}^{i-1}T_i = R_z(\theta_i) \, T_z(d_i) \, T_x(a_i) \, R_x(\alpha_i).$$
@@ -301,51 +305,64 @@ $$\theta_1=q_1,\qquad a_1=0,\qquad d_1=0.1625,\qquad\alpha_1=\frac{\pi}{2}.$$
 
 Substituting these values result in the following matrix:
 
-$$ A_1 = \begin{bmatrix}
+$$
+A_1 = \begin{bmatrix}
 c_{q_1} & 0 & s_{q_1} & 0 \\
 s_{q_1} & 0 & -c_{q_1} & 0 \\
 0 & 1 & 0 & 0.1625 \\
 0 & 0 & 0 & 1
-\end{bmatrix}.$$
+\end{bmatrix}.
+$$
 
 We can repeat this process for the remaining five joints to obtain $A_2,\ldots,A_6$. The joint angles $q_i$ are kept as variables so that later they can be assigned according to the robot's configuration.
 
-$$ A_2 = \begin{bmatrix}
+$$
+A_2 = \begin{bmatrix}
 c_{q_2} & -s_{q_2} & 0 & -0.425\,c_{q_2} \\
 s_{q_2} & c_{q_2} & 0 & -0.425\,s_{q_2} \\
 0 & 0 & 1 & 0 \\
 0 & 0 & 0 & 1
-\end{bmatrix}.$$
+\end{bmatrix}.
+$$
 
-$$ A_3 = \begin{bmatrix}
+$$
+A_3 = \begin{bmatrix}
 c_{q_3} & -s_{q_3} & 0 & -0.3922\,c_{q_3} \\
 s_{q_3} & c_{q_3} & 0 & -0.3922\,s_{q_3} \\
 0 & 0 & 1 & 0 \\
 0 & 0 & 0 & 1
-\end{bmatrix}.$$
+\end{bmatrix}.
+$$
 
-$$ A_4 = \begin{bmatrix}
+$$
+A_4 = \begin{bmatrix}
 c_{q_4} & 0 & s_{q_4} & 0 \\
 s_{q_4} & 0 & -c_{q_4} & 0 \\
 0 & 1 & 0 & 0.1333 \\
 0 & 0 & 0 & 1
-\end{bmatrix}.$$
+\end{bmatrix}.
+$$
 
-$$ A_5 = \begin{bmatrix}
+$$
+A_5 = \begin{bmatrix}
 c_{q_5} & 0 & -s_{q_5} & 0 \\
 s_{q_5} & 0 & c_{q_5} & 0 \\
 0 & -1 & 0 & 0.0997 \\
 0 & 0 & 0 & 1
-\end{bmatrix}.$$
+\end{bmatrix}.
+$$
 
-$$ A_6 = \begin{bmatrix}
+$$
+A_6 = \begin{bmatrix}
 c_{q_6} & -s_{q_6} & 0 & 0 \\
 s_{q_6} & c_{q_6} & 0 & 0 \\
 0 & 0 & 1 & 0.0996 \\
 0 & 0 & 0 & 1
-\end{bmatrix}.$$
+\end{bmatrix}.
+$$
 
 ### Calculating the End-Effector Pose
+
 Once we have all six matrices, we can combine them to obtain the forward kinematics of the UR5e:
 
 $${}^0T_6 = A_1 \, A_2 \, A_3 \, A_4 \, A_5 \, A_6.$$
@@ -377,9 +394,11 @@ Given any joint configuration $\mathbf q=[q_1,\ldots,q_6]^T$, we can calculate t
 ## Implementation and Validation in MuJoCo
 
 Finally, we check that this derivation matches the simulator by validating forward kinematics in MuJoCo. Recall that for a joint configuration $\mathbf q = [q_1,\ldots,q_6]^T$ we set $\theta_i = q_i$ in the UR5e DH table, build each link transform $A_i(\theta_i)$ from the standard-DH formula, and multiply them to obtain the end-effector pose relative to the base,
+
 $$
 {}^{0}T_{6}(\mathbf q) = A_1(q_1)\,A_2(q_2)\cdots A_6(q_6).
 $$
+
 For several choices of $\mathbf q$, we evaluate ${}^{0}T_{6}(\mathbf q)$ from that product and use it to place a semi-transparent ghost of the tool at the predicted position and orientation. We then drive the simulated arm to the same $\mathbf q$. If the DH model and MuJoCo agree, the solid end-effector should coincide with the ghost when the motion finishes.
 
 <div class="fk-gif-row">
@@ -397,7 +416,7 @@ For several choices of $\mathbf q$, we evaluate ${}^{0}T_{6}(\mathbf q)$ from th
 </figure>
 </div>
 
-We can see that, for each configuration, the end-effector settles onto the ghost: the DH forward kinematics and MuJoCo agree on where the tool ends up. 
+We can see that, for each configuration, the end-effector settles onto the ghost: the DH forward kinematics and MuJoCo agree on where the tool ends up.
 
 ## Wrapping Up Forward Kinematics
 
