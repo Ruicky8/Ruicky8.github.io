@@ -83,10 +83,10 @@ For this, we'll derive this approach for a general six-degree-of-freedom (6-DoF)
 ## Representing a Robot with Coordinate Frames
 
 <div class="fk-figure-text">
-  <figure>
-    <img src="{{ site.baseurl }}/assets/blog/FK/joints.jpeg" alt="UR5e with joint labels q1 through q6" loading="lazy" />
-    <figcaption>UR5e kinematic chain: joints $q_1,\ldots,q_6$ on a side view of the arm.</figcaption>
-  </figure>
+  <div>
+    {% include figure.liquid loading="lazy" path="assets/blog/FK/joints.jpeg" class="img-fluid rounded z-depth-1 w-100" zoomable=true alt="UR5e with joint labels q1 through q6" %}
+    <p class="caption">UR5e kinematic chain: joints $q_1,\ldots,q_6$ on a side view of the arm.</p>
+  </div>
   <div class="fk-figure-text__body">
     <p>First, let's define the system we're trying to model. We consider a robotic arm as a chain of rigid links connected by joints. The links do not bend or deform, and the joints constrain how consecutive links can move relative to each other. In a serial manipulator, each joint actuates exactly one link, and each link (with the exception of the fixed base) is driven by a single joint. For our six-degree-of-freedom (6-DoF) arm, each joint is revolute, meaning it allows rotation about a fixed axis.</p>
     <p>To describe the robot mathematically, we attach a coordinate frame to each joint. A coordinate frame defines an origin and three perpendicular axes, giving us a reference for describing the position and orientation of the corresponding link. We also define a base frame, which remains fixed, and an end-effector (EE) frame, which moves with the robot.</p>
@@ -402,18 +402,18 @@ $$
 For several choices of $\mathbf q$, we evaluate ${}^{0}T_{6}(\mathbf q)$ from that product and use it to place a semi-transparent ghost of the tool at the predicted position and orientation. We then drive the simulated arm to the same $\mathbf q$. If the DH model and MuJoCo agree, the solid end-effector should coincide with the ghost when the motion finishes.
 
 <div class="fk-gif-row">
-<figure>
-  <img src="{{ site.baseurl }}/assets/blog/FK/pose_01.gif" alt="FK validation: pose 1" loading="lazy" />
-  <figcaption>Pose 1</figcaption>
-</figure>
-<figure>
-  <img src="{{ site.baseurl }}/assets/blog/FK/pose_02.gif" alt="FK validation: pose 2" loading="lazy" />
-  <figcaption>Pose 2</figcaption>
-</figure>
-<figure>
-  <img src="{{ site.baseurl }}/assets/blog/FK/pose_03.gif" alt="FK validation: pose 3" loading="lazy" />
-  <figcaption>Pose 3</figcaption>
-</figure>
+  <div>
+    {% include figure.liquid loading="lazy" path="assets/blog/FK/pose_01.gif" class="img-fluid rounded z-depth-1 w-100" alt="FK validation: pose 1" %}
+    <p class="caption">Pose 1</p>
+  </div>
+  <div>
+    {% include figure.liquid loading="lazy" path="assets/blog/FK/pose_02.gif" class="img-fluid rounded z-depth-1 w-100" alt="FK validation: pose 2" %}
+    <p class="caption">Pose 2</p>
+  </div>
+  <div>
+    {% include figure.liquid loading="lazy" path="assets/blog/FK/pose_03.gif" class="img-fluid rounded z-depth-1 w-100" alt="FK validation: pose 3" %}
+    <p class="caption">Pose 3</p>
+  </div>
 </div>
 
 We can see that, for each configuration, the end-effector settles onto the ghost: the DH forward kinematics and MuJoCo agree on where the tool ends up.
