@@ -20,7 +20,52 @@
             <a href="{{ content.url }}">{{ content.name }}</a>
           </h6>
           <h6 class="ml-1 ml-md-4" style="font-size: 0.95rem">{{ content.publisher }}</h6>
-          <h6 class="ml-1 ml-md-4" style="font-size: 0.95rem; font-style: italic">{{ content.summary }}</h6>
+
+          {% if content.authors %}
+            <p class="ml-1 ml-md-4" 
+              style="font-size: 0.8em; line-height: 1.2; margin-top: 0.25rem; margin-bottom: 0.25rem; text-align: justify; word-wrap: break-word;">
+              {% assign my_name = "Unai Ruiz-Gonzalez" %}
+              {% for author in content.authors %}
+                {% assign author_clean = author | replace: "*", "" %}
+                {% if author_clean == my_name %}
+                  <strong style="color: var(--global-theme-color);">{{ author }}</strong>
+                {% else %}
+                  {{ author }}
+                {% endif %}
+                {% if forloop.last == false %}, {% endif %}
+              {% endfor %}
+            </p>
+          {% endif %}
+
+          {% if content.abstract %}
+            <div class="ml-1 ml-md-4" 
+                style="font-size: 0.8em; line-height: 1.2; margin-top: 0.25rem; margin-bottom: 0.5rem; text-align: justify; word-wrap: break-word;">
+
+              <div class="abstract-text" 
+                  style="display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-style: italic;">
+                <span style="font-weight: bold;">Abstract:</span> {{ content.abstract }}
+              </div>
+
+              <a href="javascript:void(0);" class="toggle-abstract title" 
+                style="font-weight: bold; text-decoration: none; display: block; margin-top: 0.25rem;">Show more</a>
+
+              <script>
+                const container = document.currentScript.parentElement;
+                const span = container.querySelector('.abstract-text');
+                const link = container.querySelector('.toggle-abstract');
+
+                link.addEventListener('click', function() {
+                  if (span.style['-webkit-line-clamp'] === '3') {
+                    span.style['-webkit-line-clamp'] = 'unset';
+                    link.textContent = 'Show less';
+                  } else {
+                    span.style['-webkit-line-clamp'] = '3';
+                    link.textContent = 'Show more';
+                  }
+                });
+              </script>
+            </div>
+          {% endif %}
         </div>
       </div>
     </li>

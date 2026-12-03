@@ -1,0 +1,23 @@
+BMO
+
+1. I found this video and really liked the concept https://www.youtube.com/watch?v=l5ggH-YhuAw
+	1.1 Did want to make something similar
+	1.2 The idea of the BMO was great, but I did not want to make it that expensive and big.
+	1.3 So I decided to recreate it from scratch, learning to create a complex mechanical, hardware and software project
+
+2. I used fusion 360 to model the CAD
+	2.1 Quite new to Fusion, I saw on some posts that the projects in Fusion could be multi part, and that I did not have to create a single file for each part, and then an assemly, and tried to do that. It was horrible, I could not work easily, and from then on, I went back to a file for each part, and then an assembly file.	
+
+3. I prototyped with a 3D printer, got everything together, with heat inserts, snap ons...
+	3.1 The snap ons where quite hard to get right, not to break, but not to be really hard to press on.
+	3.2 The bay for the screen and MCU was pretty nice, really tight in place, quite happy of the design.
+	3.3 The buttons where horrible, I decided to have the heat inserts in the sides (in order to have the back opened), and was a horrible idea, because when you screw the bay for the buttons in the sides, when you press them, the bay bends, and the buttons somtimes did not click. I had to prototype for so long, to get every milimeter right, and every button clickable and not only clickable, but with a satisfying click.
+
+4. Built the hardware, with an STM32F411.
+	4.1 Making the wiring was quite hard, because there were a lot of cables that had to be there, for the 8-bit parallel screen.
+	4.2 Would have been much better having a custom PCB, but that is still something I don't want to order. I mean, I did some designs in KiCAD already, but im quite afraid of not having everything correctly layered in the PCB, so I did not want to ask for one yet.
+
+5. Programmed everything
+	5.1 The code was quite hard, because I had to optimize most of it, in order to get the MCU working with the screen at a good speed. The MCU is not good enough, and had to make sure we were only updating the parts of the screen that were 100% needed. And so on.
+	5.2 Idk what else to comment here, maybe I add the code to the prompt and question me about it.
+

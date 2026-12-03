@@ -11,3 +11,8 @@ assets/libs/
 node_modules/
 vendor
 .idea
+scripts/
+
+# Work in progress (keep local only; do not publish on GitHub)
+_posts/2026-10-26-inverse-kinematics.md
+assets/blog/IK/

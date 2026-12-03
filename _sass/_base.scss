@@ -23,6 +23,10 @@ hr {
   border-top: 1px solid var(--global-divider-color);
 }
 
+.post-content #markdown-content img {
+  cursor: zoom-in;
+}
+
 table {
   td,
   th {
@@ -771,6 +775,11 @@ footer.sticky-bottom {
             text-decoration: underline;
           }
         }
+      }
+
+      .note {
+        font-size: 0.85rem;
+        color: var(--global-text-color-light);
       }
 
       .hidden {

@@ -75,10 +75,10 @@ let applyTheme = () => {
     }
   }
 
-  // Updates the background of medium-zoom overlay.
+  // Keep medium-zoom overlay dimmed when switching light/dark theme.
   if (typeof medium_zoom !== "undefined") {
     medium_zoom.update({
-      background: getComputedStyle(document.documentElement).getPropertyValue("--global-bg-color") + "ee", // + 'ee' for trasparency.
+      background: "rgba(0, 0, 0, 0.88)",
     });
   }
 };
